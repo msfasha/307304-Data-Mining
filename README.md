@@ -9,6 +9,10 @@
 Everything below downloads from this page, in case the course website is blocked on your network.
 PDFs and ZIPs download when clicked; notebooks open in the browser.
 
+### Module 0: Software Setup
+
+- VS Code Python Jupyter Copilot Setup: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-0-VS_Code_Python_Jupyter_Copilot_Setup.pdf)
+
 ### Module 1: Introduction
 
 - 1-Introduction to Data Mining: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-1-1-Introduction_to_Data_Mining.pdf)
