@@ -1,5 +1,7 @@
 # VS Code, Python, Jupyter Notebook and GitHub Copilot
 
+**Video walkthrough:** [Watch the VS Code installation guide video](https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr)
+
 ## Installation and Configuration Guide
 
 This guide establishes a Python development environment for programming, data analysis, machine learning and AI-assisted development. Instructions primarily target Windows users.
