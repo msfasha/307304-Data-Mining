@@ -23,6 +23,24 @@ This repository is fully self-contained: everything needed to rebuild and publis
 - Quarto is only a notebook/Markdown-to-HTML converter here. No code is executed (`execute: enabled: false`),
   so labs show the outputs saved in the notebook. Run notebooks and save them before committing.
 
+## Student downloads (GitHub Release, for networks that block GitHub Pages)
+
+Some university networks block `msfasha.github.io` but not github.com. The repository `README.md`
+is the student front door: a "For students" table (generated between the `STUDENT-LINKS` markers)
+links to every PDF and ZIP, plus the committed notebooks, which GitHub renders in the browser.
+The downloadable files are attached to one rolling release, tag `materials`, and the links use
+`releases/latest/download/<file>`. There is no second repository and no generated file in git.
+
+`20261/site/publish_release.py` copies the PDFs that `build.py` produced and the ZIPs into one flat folder
+(`20261/_build/release`, names like `module-2-1-simple_linear_regression.pdf`), checks that the README table
+matches, and uploads with `gh release`. The GitHub Actions workflow runs it after the build with the built-in
+token; locally it needs `gh auth login`.
+
+- After adding, renaming or removing a notebook, PDF or module, run `python3 20261/site/publish_release.py --write-readme`
+  (after `build.py`) and commit the README. The workflow fails on a stale table, so students never see broken links.
+- `--no-push` stages and checks without uploading.
+- Keep "latest" on this release: it is the only release, and the script passes `--latest`.
+
 ## One-time setup for a new repository (do this once)
 
 - Repo Settings > Pages > Source = **GitHub Actions**.

@@ -7,7 +7,7 @@ on:
     paths: ["20261/**", "datasets/**", ".github/workflows/publish-course.yml"]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -27,6 +27,10 @@ jobs:
         with:
           version: 1.11.9
       - run: python3 20261/site/build.py
+      - name: Attach student downloads to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 20261/site/publish_release.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: 20261/_build/site
