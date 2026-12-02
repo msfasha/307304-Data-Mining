@@ -18,6 +18,7 @@ DATASETS = REPO / "datasets"
 STAGE = SRC / "_build" / "stage"
 OUT = SRC / "_build" / "site"
 REPO_URL = "https://github.com/msfasha/307304-Data-Mining"
+VIDEO_URL = "https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr"
 SEMESTER = "First semester 2025/2026 (20261)"
 TITLE_FIXES = {"Associatin": "Association"}   # typos in folder names, fixed for display only
 IMG = (".png", ".jpg", ".jpeg", ".gif", ".svg")
@@ -112,11 +113,13 @@ def main():
         def row(name, links, optional):
             ls = " ".join(f"[({l})]({quote(h, safe=":/")})" for l, h in links)
             return f"{name} - {ls}" + (" - (optional)" if optional else "")
-        rows = "\n\n".join(row(*i) for i in items)   # plain paragraphs: one line per material, no bullets
+        rows = "\n\n".join(row(*i) for i in items)
+        if slug == "module-0":
+            rows += f"\n\nInstallation video - [(Watch)]({VIDEO_URL})"   # plain paragraphs: one line per material, no bullets
         (STAGE / slug / "index.qmd").write_text(f'---\ntitle: "Module {numtxt} - {title}"\n---\n\n{rows}\n',
                                                 encoding="utf-8")
     body = ["---", 'title: "307304 Data Mining"', f'subtitle: "{SEMESTER}"', "toc: false", "---", "",
-            "## Modules", ""]
+            "## Start here", "", "- [Set up VS Code, Python, Jupyter and Copilot](module-0/index.qmd) - [Watch the installation video](https://1drv.ms/v/c/29f960dd4fcda274/IQDSZ7-4kQHZSZc3gp9wMcFlAcM9r9hyUoKnvTcNPN9QM0g?e=qLiGJr)", "", "## Modules", ""]
     body += [f"- [Module {n} - **{t}**]({slug}/index.qmd)" for slug, n, t, _ in cards]
     body += ["", "## Downloads", "",
              "- [Download all labs and datasets (.zip)](downloads/datamining-labs-notebooks.zip)",
