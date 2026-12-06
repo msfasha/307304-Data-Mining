@@ -7,7 +7,7 @@ Output: 20261/_build/site/   (never modifies the teaching sources)
 Modules are auto-discovered: every folder named "Module <N>-<Title>" under 20261/ becomes a module.
 Nothing here depends on anything outside this repository.
 """
-import re, shutil, subprocess, sys, zipfile
+import json, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -37,6 +37,22 @@ def modules():
                 title = title.replace(a, b)
             found.append((float(m.group(1)), m.group(1), title, p))
     return sorted(found)
+
+def stage_notebook(src, dst):
+    """Copy a notebook, dedenting HTML-only markdown cells. Pandoc parses the inside of a <div> as
+    markdown, so 4-space-indented tags (fine in Jupyter) would otherwise print as code blocks."""
+    nb = json.loads(src.read_text(encoding="utf-8"))
+    for c in nb["cells"]:
+        if c["cell_type"] != "markdown":
+            continue
+        text = "".join(c["source"])
+        if "```" in text:
+            continue
+        text = "\n".join(l.strip() if l.lstrip().startswith("<") else l for l in text.split("\n"))
+        text = text.replace("\u201c", '"').replace("\u201d", '"') if text.lstrip().startswith("<") else text
+        text = text.replace(';"">', ';">')                            # typo: doubled closing quote
+        c["source"] = text.splitlines(keepends=True)
+    dst.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
 
 def md_page(src, dst, title):
     text = re.sub(r"\A# .*\n", "", src.read_text(encoding="utf-8"), count=1)
@@ -86,7 +102,7 @@ def main():
                 items.append((p.stem, [("PDF", pre + safe(p.name))], optional))
                 pdf_src.append((p, f"{slug}/{pre}{p.name}"))
             for p in sorted(folder.glob("*.ipynb")):
-                shutil.copy(p, out / safe(p.name))
+                stage_notebook(p, out / safe(p.name))
                 st = Path(safe(p.name)).stem
                 gh = f"{REPO_URL}/blob/main/{p.relative_to(REPO).as_posix()}"   # GitHub renders notebooks; browsers show raw JSON
                 items.append((p.stem, [("HTML", pre + st + ".html"), ("ipynb", gh),
