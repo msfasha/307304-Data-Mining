@@ -1,5 +1,7 @@
 :root { --petra: #7a1f3d; }
 h1, h2, h3 { color: var(--petra); }
+/* headings inside the coloured title boxes keep the box text colour (white) */
+div[style*="background"] :is(h1, h2, h3, h4) { color: inherit !important; }
 a { color: var(--petra); }
 .navbar { background-color: var(--petra) !important; }
 
