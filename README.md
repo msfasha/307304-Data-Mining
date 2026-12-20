@@ -48,10 +48,12 @@ PDFs and ZIPs download when clicked; notebooks open in the browser.
 
 ### Module 6: Time Series Analysis
 
-- 1-time series fundamentals: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-1-time_series_fundamentals.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/1-time_series_fundamentals.ipynb)
-- 2-time series processing using pandas: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-2-time_series_processing_using_pandas.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/2-time_series_processing_using_pandas.ipynb)
-- 3-time series ml prophet tutorial: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-3-time_series_ml_prophet_tutorial.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/3-time_series_ml_prophet_tutorial.ipynb)
-- 4-deep learning methods for time series analysis: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-4-deep_learning_methods_for_time_series_analysis.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/4-deep_learning_methods_for_time_series_analysis.ipynb)
+- 1-time series overview: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-1-time_series_overview.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/1-time_series_overview.ipynb)
+- 2-time series ml prophet tutorial: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-2-time_series_ml_prophet_tutorial.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/2-time_series_ml_prophet_tutorial.ipynb)
+- 3-time series processing using pandas: [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-3-time_series_processing_using_pandas.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/3-time_series_processing_using_pandas.ipynb)
+- 1-full time series fundamentals (optional): [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-optional-1-full_time_series_fundamentals.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/optional/1-full_time_series_fundamentals.ipynb)
+- deep learning methods for time series analysis (optional): [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-optional-deep_learning_methods_for_time_series_analysis.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/optional/deep_learning_methods_for_time_series_analysis.ipynb)
+- prophet and machine learning full (optional): [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-optional-prophet_and_machine_learning_full.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/optional/prophet_and_machine_learning_full.ipynb)
 - time series real data sunspots (optional): [PDF](https://github.com/msfasha/307304-Data-Mining/releases/latest/download/module-6-optional-time_series_real_data_sunspots.pdf) · [notebook](20261/Module%206-Time%20Series%20Analysis/optional/time_series_real_data_sunspots.ipynb)
 
 ### Module 7: Dimensions Reduction
